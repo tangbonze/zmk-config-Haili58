@@ -2,7 +2,7 @@
 
 **English** · [简体中文](./README.zh-CN.md)
 
-> **Current branch:** **`zmk-studio`** (default branch) — Official ZMK `v0.3.0` + unlocked ZMK Studio
+> **Current branch:** **`zmk-vial`** — Official ZMK `main` + [`tangbonze/zmk-vial`](https://github.com/tangbonze/zmk-vial)
 
 Unified ZMK firmware repository for the **Haili58** split keyboard, maintained across three branches: **`zmk-studio`** (default), **`DYA`**, and **`zmk-vial`**.
 
@@ -12,9 +12,9 @@ Unified ZMK firmware repository for the **Haili58** split keyboard, maintained a
 
 | Branch | ZMK Base | Configurator | Connection | Key Features | Variants |
 | --- | --- | --- | --- | --- | --- |
-| **`zmk-studio (default)`** (current) | Official ZMK `v0.3.0` | [ZMK Studio](https://zmk.studio/) | USB (unlocked by default) | Stable official ZMK release, visual keymap & layer editing, dual EC11 encoders | OLED (SSD1306) |
+| [`zmk-studio (default)`](https://github.com/tangbonze/zmk-config-Haili58/tree/zmk-studio) | Official ZMK `v0.3.0` | [ZMK Studio](https://zmk.studio/) | USB (unlocked by default) | Stable official ZMK release, visual keymap & layer editing, dual EC11 encoders | OLED (SSD1306) |
 | [`DYA`](https://github.com/tangbonze/zmk-config-Haili58/tree/DYA) | `cormoran/zmk` `main+dya` + Zephyr 4.1 | [DYA Studio](https://studio.dya.cormoran.works/) | USB & Web Bluetooth | Runtime macros/combos/tap dance, runtime encoders, BLE profile manager, device info, input stream, ZMK KeyTester (WebHID) | OLED (SSD1306) |
-| [`zmk-vial`](https://github.com/tangbonze/zmk-config-Haili58/tree/zmk-vial) | Official ZMK `main` + [`tangbonze/zmk-vial`](https://github.com/tangbonze/zmk-vial) | [Vial](https://vial.rocks/) / Vial desktop | USB + BLE (Vial desktop) | QMK/Vial-compatible keymap, 16 macros, 8 tap dances, 8 combos, 8 key overrides, matrix tester, QMK settings, per-layer encoder remapping | OLED (SSD1306) |
+| **`zmk-vial`** (current) | Official ZMK `main` + [`tangbonze/zmk-vial`](https://github.com/tangbonze/zmk-vial) | [Vial](https://vial.rocks/) / Vial desktop | USB + BLE (Vial desktop) | QMK/Vial-compatible keymap, 16 macros, 8 tap dances, 8 combos, 8 key overrides, matrix tester, QMK settings, per-layer encoder remapping | OLED (SSD1306) |
 
 ## About Haili58
 
@@ -29,13 +29,13 @@ Unified ZMK firmware repository for the **Haili58** split keyboard, maintained a
 | Deep Sleep | Enabled (15 min idle timeout, `CONFIG_ZMK_IDLE_SLEEP_TIMEOUT=900000`) |
 | USB / BLE Name | Product: **`Haili58 by Keebnerd`** · Manufacturer: **`Keebnerd`** · BLE: **`Haili58`** |
 
-## Firmware Variants (`zmk-studio`)
+## Firmware Variants (`zmk-vial`)
 
-Download from **[GitHub Releases (`zmk-studio-v1.0.0`)](https://github.com/tangbonze/zmk-config-Haili58/releases/tag/zmk-studio-v1.0.0)**, **[KeebNERD Hub](https://tangbonze.github.io/keebnerd-hub/)**, or **GitHub Actions → latest run → Artifacts → `zmk-firmware`**:
+Download from **[GitHub Releases (`zmk-vial-v1.0.0`)](https://github.com/tangbonze/zmk-config-Haili58/releases/tag/zmk-vial-v1.0.0)**, **[KeebNERD Hub](https://tangbonze.github.io/keebnerd-hub/)**, or **GitHub Actions → latest run → Artifacts → `zmk-firmware`**:
 
 | Artifact | Half | Description |
 | --- | --- | --- |
-| `haili58_left_oled.uf2` | Left (central) | Onboard SSD1306 OLED (128×32), EC11 encoder, ZMK Studio (unlocked), Control HID |
+| `haili58_left_oled.uf2` | Left (central) | Onboard SSD1306 OLED (128×32), EC11 encoder, Vial (USB + BLE), Control HID |
 | `haili58_right_oled.uf2` | Right (peripheral) | Onboard SSD1306 OLED (128×32), EC11 encoder |
 | `settings_reset.uf2` | Either half | Clear saved pairing & runtime settings |
 
@@ -46,11 +46,18 @@ Download from **[GitHub Releases (`zmk-studio-v1.0.0`)](https://github.com/tangb
 
 > ⚠️ Always flash each half's matching file (left = central, right = peripheral). Swapping central/peripheral firmware leaves the keyboard unresponsive.
 
-## Using ZMK Studio
+## Using Vial (ZMK-Vial)
 
-1. Flash both halves (left = central, right = peripheral) and connect the **left half** over USB.
-2. Open [ZMK Studio](https://zmk.studio/) in desktop Chrome or Edge (Web Serial) and select **`Haili58 by Keebnerd`**.
-3. `CONFIG_ZMK_STUDIO_LOCKING=n` is enabled on the central half, so Studio is **unlocked by default** and ready for live editing without pressing an unlock key.
+1. Flash both halves (left = central, right = peripheral).
+2. Connect the **left half** (`Haili58 by Keebnerd`) over **USB** and open [Vial](https://vial.rocks/) or the Vial desktop app. For wireless editing, pair over Bluetooth and click **Connect Bluetooth** in a BLE-capable Vial desktop build (`CONFIG_FT_VIAL_BLE=y`).
+- **Keyboard name:** `Haili58 by Keebnerd` (BLE: `Haili58`, USB manufacturer: `Keebnerd`; definition: `config/ft_vial/haili58/ft_vial_keyboard.h`)
+- **Unlock combo:** Hold the two top-left keys on the left half (default `ESC` and `1`) when Vial asks to unlock
+
+### Vial Features
+- Real-time keymap & layer editing (persisted on-keyboard via ZMK runtime keymap settings)
+- **16 Macros** (1024 B), **8 Tap Dances**, **8 Combos**, **8 Key Overrides**
+- Per-layer **EC11 encoder** remapping in Vial's **Encoders** tab (both halves)
+- Built-in **Matrix tester**, Bluetooth keys (under **User**), and partial QMK settings
 
 ## Keymap Layout
 
@@ -70,19 +77,20 @@ Full combined diagram: [`keymap-drawer/haili58.svg`](keymap-drawer/haili58.svg).
 
 ## Firmware Build
 
-Prebuilt `.uf2` files are available under [GitHub Releases (`zmk-studio-v1.0.0`)](https://github.com/tangbonze/zmk-config-Haili58/releases/tag/zmk-studio-v1.0.0), [KeebNERD Hub](https://tangbonze.github.io/keebnerd-hub/), or **Actions → latest `zmk-studio` run → Artifacts → `zmk-firmware`**.
+Prebuilt `.uf2` files are available under [GitHub Releases (`zmk-vial-v1.0.0`)](https://github.com/tangbonze/zmk-config-Haili58/releases/tag/zmk-vial-v1.0.0), [KeebNERD Hub](https://tangbonze.github.io/keebnerd-hub/), or **Actions → latest `zmk-vial` run → Artifacts → `zmk-firmware`**.
 
-To build locally with ZMK `v0.3.0`:
+To build locally with ZMK `main` + `tangbonze/zmk-vial`:
 ```bash
 west init -l config
 west update
 west zephyr-export
-# Build entries match build.yaml (board: nice_nano_v2)
+# Build entries match build.yaml (board: nice_nano//zmk)
 ```
 
 ## Dependencies
 
-- [zmkfirmware/zmk](https://github.com/zmkfirmware/zmk) (`v0.3.0`)
+- [zmkfirmware/zmk](https://github.com/zmkfirmware/zmk) (`main`)
+- [tangbonze/zmk-vial](https://github.com/tangbonze/zmk-vial)
 - [tangbonze/zmk-control-hid](https://github.com/tangbonze/zmk-control-hid) (`0xFF69` USB Raw HID)
 - [tangbonze/zmk-ble-priority](https://github.com/tangbonze/zmk-ble-priority) (BLE-preferred output)
 

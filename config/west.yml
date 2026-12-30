@@ -7,8 +7,11 @@ manifest:
   projects:
     - name: zmk
       remote: zmkfirmware
-      revision: v0.3.0
+      revision: main
       import: app/west.yml
+    - name: zmk-vial
+      remote: tangbonze
+      revision: main
     - name: zmk-control-hid
       remote: tangbonze
       revision: main

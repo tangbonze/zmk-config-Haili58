@@ -11,7 +11,6 @@ features:
   - keys
   - display
   - encoder
-  - studio
 siblings:
   - haili58_left
   - haili58_right

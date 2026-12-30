@@ -1,12 +1,10 @@
 include:
-  - board: nice_nano_v2
+  - board: nice_nano//zmk
     shield: haili58_left
-    snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n
     artifact-name: haili58_left_oled
-  - board: nice_nano_v2
+  - board: nice_nano//zmk
     shield: haili58_right
     artifact-name: haili58_right_oled
-  - board: nice_nano_v2
+  - board: nice_nano//zmk
     shield: settings_reset
     artifact-name: settings_reset

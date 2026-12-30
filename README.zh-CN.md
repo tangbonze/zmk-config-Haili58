@@ -2,7 +2,7 @@
 
 [English](./README.md) · **简体中文**
 
-> **当前分支：** **`zmk-studio`**（默认分支） — 官方 ZMK `v0.3.0` + 默认解锁 ZMK Studio
+> **当前分支：** **`zmk-vial`** — 官方 ZMK `main` + [`tangbonze/zmk-vial`](https://github.com/tangbonze/zmk-vial)
 
 **Haili58** 分体键盘的统一 ZMK 固件仓库，提供三个分支：**`zmk-studio`**（默认）、**`DYA`** 与 **`zmk-vial`**。
 
@@ -12,9 +12,9 @@
 
 | 分支 | ZMK 底座 | 改键工具 | 连接方式 | 核心特性 | 变体 |
 | --- | --- | --- | --- | --- | --- |
-| **`zmk-studio (默认)`**（当前） | 官方 ZMK `v0.3.0` | [ZMK Studio](https://zmk.studio/) | USB（默认解锁） | 官方稳定版，可视化改键与层级编辑，双 EC11 编码器 | OLED (SSD1306) |
+| [`zmk-studio (默认)`](https://github.com/tangbonze/zmk-config-Haili58/tree/zmk-studio) | 官方 ZMK `v0.3.0` | [ZMK Studio](https://zmk.studio/) | USB（默认解锁） | 官方稳定版，可视化改键与层级编辑，双 EC11 编码器 | OLED (SSD1306) |
 | [`DYA`](https://github.com/tangbonze/zmk-config-Haili58/tree/DYA) | `cormoran/zmk` `main+dya` + Zephyr 4.1 | [DYA Studio](https://studio.dya.cormoran.works/) | USB 与 Web Bluetooth | 运行时宏/组合键/Tap Dance、运行时编码器、BLE 配置档管理、设备信息、实时按键高亮、ZMK KeyTester 物理矩阵测试 | OLED (SSD1306) |
-| [`zmk-vial`](https://github.com/tangbonze/zmk-config-Haili58/tree/zmk-vial) | 官方 ZMK `main` + [`tangbonze/zmk-vial`](https://github.com/tangbonze/zmk-vial) | [Vial](https://vial.rocks/) / Vial 桌面端 | USB + BLE（Vial 桌面端） | QMK/Vial 兼容改键、16 宏、8 Tap Dance、8 组合键、8 Key Override、矩阵测试、QMK 设置、双编码器按层改键 | OLED (SSD1306) |
+| **`zmk-vial`**（当前） | 官方 ZMK `main` + [`tangbonze/zmk-vial`](https://github.com/tangbonze/zmk-vial) | [Vial](https://vial.rocks/) / Vial 桌面端 | USB + BLE（Vial 桌面端） | QMK/Vial 兼容改键、16 宏、8 Tap Dance、8 组合键、8 Key Override、矩阵测试、QMK 设置、双编码器按层改键 | OLED (SSD1306) |
 
 ## 关于 Haili58
 
@@ -29,13 +29,13 @@
 | 深度睡眠 | 已启用（15 分钟空闲休眠，`CONFIG_ZMK_IDLE_SLEEP_TIMEOUT=900000`） |
 | USB / BLE 名称 | 产品名：**`Haili58 by Keebnerd`** · 厂商名：**`Keebnerd`** · 蓝牙短名：**`Haili58`** |
 
-## 固件变体（`zmk-studio`）
+## 固件变体（`zmk-vial`）
 
-前往 **[GitHub Releases（`zmk-studio-v1.0.0`）](https://github.com/tangbonze/zmk-config-Haili58/releases/tag/zmk-studio-v1.0.0)**、**[KeebNERD Hub](https://tangbonze.github.io/keebnerd-hub/)** 或 **GitHub Actions → 最新构建 → Artifacts → `zmk-firmware`** 下载：
+前往 **[GitHub Releases（`zmk-vial-v1.0.0`）](https://github.com/tangbonze/zmk-config-Haili58/releases/tag/zmk-vial-v1.0.0)**、**[KeebNERD Hub](https://tangbonze.github.io/keebnerd-hub/)** 或 **GitHub Actions → 最新构建 → Artifacts → `zmk-firmware`** 下载：
 
 | 产物文件 | 对应半边 | 说明 |
 | --- | --- | --- |
-| `haili58_left_oled.uf2` | 左手（主机） | 板载 SSD1306 OLED（128×32）、EC11 编码器、免解锁 ZMK Studio、Control HID |
+| `haili58_left_oled.uf2` | 左手（主机） | 板载 SSD1306 OLED（128×32）、EC11 编码器、Vial（USB + BLE）、Control HID |
 | `haili58_right_oled.uf2` | 右手（从机） | 板载 SSD1306 OLED（128×32）、EC11 编码器 |
 | `settings_reset.uf2` | 任意半边 | 清除已保存的配对与运行时设置 |
 
@@ -46,11 +46,18 @@
 
 > ⚠️ 请务必刷入对应半边的固件（左手 = 主机，右手 = 从机），主从刷反会导致键盘无响应。
 
-## 使用 ZMK Studio
+## 使用 Vial（ZMK-Vial）
 
-1. 按主从角色刷写两半固件（左手 = 主机，右手 = 从机），并用 USB 连接 **左手**。
-2. 在桌面端 Chrome 或 Edge 打开 [ZMK Studio](https://zmk.studio/)（Web Serial），选择 **`Haili58 by Keebnerd`**。
-3. 主机已启用 `CONFIG_ZMK_STUDIO_LOCKING=n`，**默认免解锁**，连接后即可实时编辑。
+1. 按主从角色刷写两半固件（左手 = 主机，右手 = 从机）。
+2. 通过 **USB** 连接 **左手**（`Haili58 by Keebnerd`）并打开 [Vial](https://vial.rocks/) 或 Vial 桌面端。无线改键可在支持 BLE 的 Vial 桌面端配对后点击 **Connect Bluetooth**（`CONFIG_FT_VIAL_BLE=y`）。
+- **键盘名称：** `Haili58 by Keebnerd`（BLE：`Haili58`，USB 厂商：`Keebnerd`；定义文件：`config/ft_vial/haili58/ft_vial_keyboard.h`）
+- **解锁组合键：** Vial 提示解锁时，按住左手左上角两个按键（默认 `ESC` 与 `1`）
+
+### Vial 特性
+- 实时键位与层级编辑（通过 ZMK 运行时键位存储持久化）
+- **16 组宏**（1024 B）、**8 组 Tap Dance**、**8 组组合键**、**8 组 Key Override**
+- 在 Vial **Encoders** 标签页中按层配置左右双 **EC11 编码器**
+- 内置 **矩阵测试（Matrix tester）**、蓝牙键码（位于 **User** 分类）及部分 QMK 设置
 
 ## 键位布局
 
@@ -70,19 +77,20 @@
 
 ## 固件构建
 
-预编译 `.uf2` 可在 [GitHub Releases（`zmk-studio-v1.0.0`）](https://github.com/tangbonze/zmk-config-Haili58/releases/tag/zmk-studio-v1.0.0)、[KeebNERD Hub](https://tangbonze.github.io/keebnerd-hub/) 或 **Actions → 最新 `zmk-studio` 构建 → Artifacts → `zmk-firmware`** 下载。
+预编译 `.uf2` 可在 [GitHub Releases（`zmk-vial-v1.0.0`）](https://github.com/tangbonze/zmk-config-Haili58/releases/tag/zmk-vial-v1.0.0)、[KeebNERD Hub](https://tangbonze.github.io/keebnerd-hub/) 或 **Actions → 最新 `zmk-vial` 构建 → Artifacts → `zmk-firmware`** 下载。
 
-使用 ZMK `v0.3.0` 本地构建：
+使用 ZMK `main` + `tangbonze/zmk-vial` 本地构建：
 ```bash
 west init -l config
 west update
 west zephyr-export
-# 构建目标见 build.yaml（board: nice_nano_v2）
+# 构建目标见 build.yaml（board: nice_nano//zmk）
 ```
 
 ## 依赖模块
 
-- [zmkfirmware/zmk](https://github.com/zmkfirmware/zmk)（`v0.3.0`）
+- [zmkfirmware/zmk](https://github.com/zmkfirmware/zmk)（`main`）
+- [tangbonze/zmk-vial](https://github.com/tangbonze/zmk-vial)
 - [tangbonze/zmk-control-hid](https://github.com/tangbonze/zmk-control-hid)（`0xFF69` USB Raw HID）
 - [tangbonze/zmk-ble-priority](https://github.com/tangbonze/zmk-ble-priority)（默认蓝牙优先）
 
