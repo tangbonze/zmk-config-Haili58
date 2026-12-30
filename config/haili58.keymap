@@ -3,30 +3,7 @@
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/outputs.h>
 
-// Runtime macros edited from DYA Studio are bound with `&rmacro <slot>`.
-#include <behaviors/runtime_macro.dtsi>
-
-// Runtime-configurable encoder bindings (DYA Studio keymap view -> click a
-// knob -> "Rotary Encoder Configuration").
-#include <behaviors/runtime-sensor-rotate.dtsi>
-
 / {
-    behaviors {
-        rsr_left: rsr_left {
-            compatible = "zmk,behavior-runtime-sensor-rotate";
-            #sensor-binding-cells = <0>;
-            cw-binding = <&kp C_VOL_UP>;
-            ccw-binding = <&kp C_VOL_DN>;
-        };
-
-        rsr_right: rsr_right {
-            compatible = "zmk,behavior-runtime-sensor-rotate";
-            #sensor-binding-cells = <0>;
-            cw-binding = <&kp UP>;
-            ccw-binding = <&kp DOWN>;
-        };
-    };
-
     conditional_layers {
         compatible = "zmk,conditional-layers";
 
@@ -49,7 +26,7 @@
 &kp LEFT_ALT      &kp LEFT_GUI  &kp SPACE     &kp RIGHT_ALT  &mo 1         &studio_unlock      &studio_unlock  &kp DELETE  &mo 1      &mo 2    &kp MINUS  &kp EQUAL
             >;
 
-            sensor-bindings = <&rsr_left &rsr_right>;
+            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp UP DOWN>;
         };
 
         layer_1 {
@@ -62,7 +39,7 @@
 &trans     &trans   &trans   &trans  &trans  &trans      &trans  &trans    &trans    &trans     &trans   &trans
             >;
 
-            sensor-bindings = <&rsr_trans &rsr_trans>;
+            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp UP DOWN>;
         };
 
         layer_2 {
@@ -75,7 +52,7 @@
 &trans  &out OUT_TOG  &studio_unlock  &mo 3   &trans  &trans      &mo 0    &trans           &trans       &trans         &trans  &trans
             >;
 
-            sensor-bindings = <&rsr_trans &rsr_trans>;
+            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp UP DOWN>;
         };
 
         layer_3 {
@@ -88,12 +65,7 @@
 &bootloader   &out OUT_TOG  &studio_unlock  &trans    &trans     &trans            &mo 0         &trans    &trans      &trans       &trans       &bootloader
             >;
 
-            sensor-bindings = <&rsr_trans &rsr_trans>;
-        };
-
-        layer_4 {
-            status = "reserved";
-            sensor-bindings = <&rsr_trans &rsr_trans>;
+            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp UP DOWN>;
         };
     };
 };

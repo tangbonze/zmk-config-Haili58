@@ -1,72 +1,14 @@
-name: Build ZMK firmware (DYA Studio)
+name: Build ZMK firmware (ZMK Studio)
 
 on:
   push:
     branches:
-      - DYA
+      - zmk-studio
   pull_request:
   workflow_dispatch:
-  schedule:
-    # 11:00 UTC every Friday — catches breakage from upstream ZMK/Zephyr
-    # revisions moving under the cormoran/zmk#main+dya pin.
-    - cron: '0 11 * * 5'
 
 jobs:
   build:
-    runs-on: ubuntu-latest
-    container:
-      # Zephyr 4.1 toolchain. Must match the Zephyr revision that
-      # cormoran/zmk#main+dya pins (v4.1.0+zmk-fixes) — the official
-      # zmkfirmware/zmk build-user-config workflow is pinned to the released
-      # ZMK branch and cannot be used against this fork.
-      image: zmkfirmware/zmk-build-arm:4.1-branch
-    name: Build
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Cache west projects
-        uses: actions/cache@v4
-        continue-on-error: true
-        with:
-          # `dependencies/` only, never `.west`: restoring `.west/config` makes
-          # `west init` abort with
-          # "FATAL ERROR: already initialized in ...", which failed every run
-          # after the one that populated the cache.
-          path: |
-            dependencies/zephyr
-            dependencies/modules
-            dependencies/zmk
-            dependencies/zmk-*
-          key: ${{ runner.os }}-west-${{ hashFiles('config/west*.yml') }}
-          restore-keys: |
-            ${{ runner.os }}-west-
-
-      - name: Init
-        run: |
-          git config --global --add safe.directory $GITHUB_WORKSPACE
-          # Cache entries written before the paths above were narrowed still
-          # contain a `.west` directory, so clear it before initializing.
-          rm -rf .west
-          west init -l config
-          west update --narrow
-          west zephyr-export
-
-      - name: Build
-        run: west zmk-build -d ./build
-
-      - name: Copy artifacts
-        shell: sh -x {0}
-        run: |
-          mkdir -p artifacts
-          find ./build -type f -path '*/zephyr/zmk.uf2' \
-            | while read -r f; do
-              name=$(basename "$(dirname "$(dirname "$f")")")
-              mv "$f" "artifacts/${name}.uf2"
-            done
-
-      - name: Archive artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: zmk-firmware
-          path: artifacts
+    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@v0.3.0
+    with:
+      archive_name: zmk-firmware

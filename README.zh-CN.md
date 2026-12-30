@@ -2,7 +2,7 @@
 
 [English](./README.md) · **简体中文**
 
-> **当前分支：** **`DYA`** — `cormoran/zmk` `main+dya` + Zephyr 4.1 + DYA Studio
+> **当前分支：** **`zmk-studio`**（默认分支） — 官方 ZMK `v0.3.0` + 默认解锁 ZMK Studio
 
 **Haili58** 分体键盘的统一 ZMK 固件仓库，提供三个分支：**`zmk-studio`**（默认）、**`DYA`** 与 **`zmk-vial`**。
 
@@ -12,8 +12,8 @@
 
 | 分支 | ZMK 底座 | 改键工具 | 连接方式 | 核心特性 | 变体 |
 | --- | --- | --- | --- | --- | --- |
-| [`zmk-studio (默认)`](https://github.com/tangbonze/zmk-config-Haili58/tree/zmk-studio) | 官方 ZMK `v0.3.0` | [ZMK Studio](https://zmk.studio/) | USB（默认解锁） | 官方稳定版，可视化改键与层级编辑，双 EC11 编码器 | OLED (SSD1306) |
-| **`DYA`**（当前） | `cormoran/zmk` `main+dya` + Zephyr 4.1 | [DYA Studio](https://studio.dya.cormoran.works/) | USB 与 Web Bluetooth | 运行时宏/组合键/Tap Dance、运行时编码器、BLE 配置档管理、设备信息、实时按键高亮、ZMK KeyTester 物理矩阵测试 | OLED (SSD1306) |
+| **`zmk-studio (默认)`**（当前） | 官方 ZMK `v0.3.0` | [ZMK Studio](https://zmk.studio/) | USB（默认解锁） | 官方稳定版，可视化改键与层级编辑，双 EC11 编码器 | OLED (SSD1306) |
+| [`DYA`](https://github.com/tangbonze/zmk-config-Haili58/tree/DYA) | `cormoran/zmk` `main+dya` + Zephyr 4.1 | [DYA Studio](https://studio.dya.cormoran.works/) | USB 与 Web Bluetooth | 运行时宏/组合键/Tap Dance、运行时编码器、BLE 配置档管理、设备信息、实时按键高亮、ZMK KeyTester 物理矩阵测试 | OLED (SSD1306) |
 | [`zmk-vial`](https://github.com/tangbonze/zmk-config-Haili58/tree/zmk-vial) | 官方 ZMK `main` + [`tangbonze/zmk-vial`](https://github.com/tangbonze/zmk-vial) | [Vial](https://vial.rocks/) / Vial 桌面端 | USB + BLE（Vial 桌面端） | QMK/Vial 兼容改键、16 宏、8 Tap Dance、8 组合键、8 Key Override、矩阵测试、QMK 设置、双编码器按层改键 | OLED (SSD1306) |
 
 ## 关于 Haili58
@@ -29,13 +29,13 @@
 | 深度睡眠 | 已启用（15 分钟空闲休眠，`CONFIG_ZMK_IDLE_SLEEP_TIMEOUT=900000`） |
 | USB / BLE 名称 | 产品名：**`Haili58 by Keebnerd`** · 厂商名：**`Keebnerd`** · 蓝牙短名：**`Haili58`** |
 
-## 固件变体（`DYA`）
+## 固件变体（`zmk-studio`）
 
-前往 **[GitHub Releases（`DYA-v1.0.0`）](https://github.com/tangbonze/zmk-config-Haili58/releases/tag/DYA-v1.0.0)**、**[KeebNERD Hub](https://tangbonze.github.io/keebnerd-hub/)** 或 **GitHub Actions → 最新构建 → Artifacts → `zmk-firmware`** 下载：
+前往 **[GitHub Releases（`zmk-studio-v1.0.0`）](https://github.com/tangbonze/zmk-config-Haili58/releases/tag/zmk-studio-v1.0.0)**、**[KeebNERD Hub](https://tangbonze.github.io/keebnerd-hub/)** 或 **GitHub Actions → 最新构建 → Artifacts → `zmk-firmware`** 下载：
 
 | 产物文件 | 对应半边 | 说明 |
 | --- | --- | --- |
-| `haili58_left_oled.uf2` | 左手（主机） | 板载 SSD1306 OLED（128×32）、EC11 编码器、DYA Studio RPC、KeyTester、Control HID |
+| `haili58_left_oled.uf2` | 左手（主机） | 板载 SSD1306 OLED（128×32）、EC11 编码器、免解锁 ZMK Studio、Control HID |
 | `haili58_right_oled.uf2` | 右手（从机） | 板载 SSD1306 OLED（128×32）、EC11 编码器 |
 | `settings_reset.uf2` | 任意半边 | 清除已保存的配对与运行时设置 |
 
@@ -46,22 +46,11 @@
 
 > ⚠️ 请务必刷入对应半边的固件（左手 = 主机，右手 = 从机），主从刷反会导致键盘无响应。
 
-## 使用 DYA Studio
+## 使用 ZMK Studio
 
-1. 按主从角色刷写两半固件（左手 = 主机，右手 = 从机），在 Chrome/Edge（或 Android Chrome / iOS Bluefy）打开 <https://studio.dya.cormoran.works/>。
-2. 通过 **USB（Web Serial）** 或 **蓝牙（Web Bluetooth）** 连接 **左手**（`Haili58 by Keebnerd`）。
-3. `CONFIG_ZMK_STUDIO_LOCKING=n` 保持 **默认免解锁**。
-
-### DYA 扩展功能
-- **键位编辑器**（带实时按键高亮 `zmk-feature-input-stream`）
-- **运行时宏、组合键与 Tap Dance**（浏览器内修改，无需重编译）
-- **运行时编码器：** 无需重新编译即可按层修改顺/逆时针动作
-- **BLE 连接管理**（重命名、切换、解除配对）
-- **设备设置与信息**（待机/休眠时间同步到从机，运行时间与版本）
-- **ZMK KeyTester（WebHID 物理矩阵测试）：** 用 USB 连接左手后打开
-  <https://tangbonze.github.io/zmk-keyboard-tester/?config=https://github.com/tangbonze/zmk-config-Haili58>
-
-> ⚠️ `cormoran/zmk`（`main+dya`）属于实验性分支；追求极致稳定建议使用默认的 `zmk-studio` 分支。
+1. 按主从角色刷写两半固件（左手 = 主机，右手 = 从机），并用 USB 连接 **左手**。
+2. 在桌面端 Chrome 或 Edge 打开 [ZMK Studio](https://zmk.studio/)（Web Serial），选择 **`Haili58 by Keebnerd`**。
+3. 主机已启用 `CONFIG_ZMK_STUDIO_LOCKING=n`，**默认免解锁**，连接后即可实时编辑。
 
 ## 键位布局
 
@@ -81,21 +70,19 @@
 
 ## 固件构建
 
-预编译 `.uf2` 可在 [GitHub Releases（`DYA-v1.0.0`）](https://github.com/tangbonze/zmk-config-Haili58/releases/tag/DYA-v1.0.0)、[KeebNERD Hub](https://tangbonze.github.io/keebnerd-hub/) 或 **Actions → 最新 `DYA` 构建 → Artifacts → `zmk-firmware`** 下载。
+预编译 `.uf2` 可在 [GitHub Releases（`zmk-studio-v1.0.0`）](https://github.com/tangbonze/zmk-config-Haili58/releases/tag/zmk-studio-v1.0.0)、[KeebNERD Hub](https://tangbonze.github.io/keebnerd-hub/) 或 **Actions → 最新 `zmk-studio` 构建 → Artifacts → `zmk-firmware`** 下载。
 
-使用 `cormoran/zmk`（`main+dya`）+ Zephyr 4.1 本地构建：
+使用 ZMK `v0.3.0` 本地构建：
 ```bash
 west init -l config
-west update --narrow
+west update
 west zephyr-export
-west zmk-build -d ./build
+# 构建目标见 build.yaml（board: nice_nano_v2）
 ```
 
 ## 依赖模块
 
-- [cormoran/zmk](https://github.com/cormoran/zmk)（`main+dya` + Zephyr 4.1）
-- DYA Studio 模块：`zmk-behavior-runtime-sensor-rotate`、`zmk-module-ble-management`、`zmk-module-settings-rpc`、`zmk-feature-custom-settings`、`zmk-feature-fast-keymap`、`zmk-feature-runtime-macro`、`zmk-feature-runtime-combo`、`zmk-feature-runtime-tapdance`、`zmk-feature-input-stream`、`zmk-feature-module-physical-layout`、`zmk-feature-device-info`
-- [tangbonze/zmk-matrix-tester](https://github.com/tangbonze/zmk-matrix-tester)（WebHID 物理矩阵测试）
+- [zmkfirmware/zmk](https://github.com/zmkfirmware/zmk)（`v0.3.0`）
 - [tangbonze/zmk-control-hid](https://github.com/tangbonze/zmk-control-hid)（`0xFF69` USB Raw HID）
 - [tangbonze/zmk-ble-priority](https://github.com/tangbonze/zmk-ble-priority)（默认蓝牙优先）
 
